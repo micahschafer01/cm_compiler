@@ -8,12 +8,14 @@
  detailed in Ast.hh
  *****************************************************************************/
 
-/*****************************************************************************/
-// Includes
 #pragma once
 
+/*****************************************************************************/
+// System Includes
+
+// Local Includes
+
 #include "Ast.hh"
-#include "exceptions/Exceptions.hh"
 
 /*****************************************************************************/
 // Visitor Class Definition
@@ -24,7 +26,6 @@ public:
   explicit Visitor ();
   virtual ~Visitor () = default;
 
-  // Call with the root node to traverse the AST.
   void
   visit (const AstNodePtr& node);
 

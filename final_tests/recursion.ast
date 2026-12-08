@@ -1,0 +1,102 @@
+ProgramNode:
+  FunDeclNode: int fact
+    Params:
+      ParamDeclNode: int n
+    Body:
+      CompoundStmtNode:
+        Statements:
+          IfStmtNode:
+            Condition:
+              BinaryExprNode (<=):
+                VarExprNode: n (int)
+                NumExprNode: 1
+            Then:
+              ReturnStmtNode:
+                NumExprNode: 1
+          ReturnStmtNode:
+            BinaryExprNode (*):
+              VarExprNode: n (int)
+              CallExprNode: fact (int)
+                Args:
+                  BinaryExprNode (-):
+                    VarExprNode: n (int)
+                    NumExprNode: 1
+  FunDeclNode: int fib
+    Params:
+      ParamDeclNode: int n
+    Body:
+      CompoundStmtNode:
+        Statements:
+          IfStmtNode:
+            Condition:
+              BinaryExprNode (<):
+                VarExprNode: n (int)
+                NumExprNode: 2
+            Then:
+              ReturnStmtNode:
+                VarExprNode: n (int)
+          ReturnStmtNode:
+            BinaryExprNode (+):
+              CallExprNode: fib (int)
+                Args:
+                  BinaryExprNode (-):
+                    VarExprNode: n (int)
+                    NumExprNode: 1
+              CallExprNode: fib (int)
+                Args:
+                  BinaryExprNode (-):
+                    VarExprNode: n (int)
+                    NumExprNode: 2
+  FunDeclNode: int gcd
+    Params:
+      ParamDeclNode: int u
+      ParamDeclNode: int v
+    Body:
+      CompoundStmtNode:
+        Statements:
+          IfStmtNode:
+            Condition:
+              BinaryExprNode (==):
+                VarExprNode: v (int)
+                NumExprNode: 0
+            Then:
+              ReturnStmtNode:
+                VarExprNode: u (int)
+            Else:
+              ReturnStmtNode:
+                CallExprNode: gcd (int)
+                  Args:
+                    VarExprNode: v (int)
+                    BinaryExprNode (-):
+                      VarExprNode: u (int)
+                      BinaryExprNode (*):
+                        BinaryExprNode (/):
+                          VarExprNode: u (int)
+                          VarExprNode: v (int)
+                        VarExprNode: v (int)
+  FunDeclNode: int main
+    Params:
+    Body:
+      CompoundStmtNode:
+        Statements:
+          ExprStmtNode:
+            CallExprNode: output (void)
+              Args:
+                CallExprNode: fact (int)
+                  Args:
+                    NumExprNode: 5
+          ExprStmtNode:
+            CallExprNode: output (void)
+              Args:
+                CallExprNode: fib (int)
+                  Args:
+                    NumExprNode: 10
+          ExprStmtNode:
+            CallExprNode: output (void)
+              Args:
+                CallExprNode: gcd (int)
+                  Args:
+                    NumExprNode: 48
+                    NumExprNode: 18
+          ReturnStmtNode:
+            NumExprNode: 0

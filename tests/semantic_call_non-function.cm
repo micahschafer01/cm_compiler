@@ -1,0 +1,8 @@
+/* Expected error: 'x' is not a function */
+int main (void)
+{
+  int x;
+  x = 1;
+  x (2);
+  return 0;
+}

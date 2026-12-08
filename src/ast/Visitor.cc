@@ -7,11 +7,14 @@
  *****************************************************************************/
 
 /*****************************************************************************/
-// Includes
+// System Includes
+
+// Local Includes
+
 #include "Visitor.hh"
 
 /*****************************************************************************/
-// Parser Class Implementation
+// Class Implementation
 
 Visitor::Visitor () = default;
 
@@ -37,7 +40,7 @@ Visitor::visit (const AstNodePtr& node)
 }
 
 /*****************************************************************************/
-// Visitor Overload Implementations
+// OPERATOR OVERLOADS
 
 void
 Visitor::operator() (const ProgramNode& node)

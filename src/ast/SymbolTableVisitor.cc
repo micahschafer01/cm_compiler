@@ -2,28 +2,32 @@
  File Name:    SymbolTableVisitor.cc
  Description:  Symbol Table Visitor class implementation for CMinus language
  Author:       Micah Schafer
- Date:         November 9, 2026
+ Date:         December 2, 2026
 
  *****************************************************************************/
 
+/*****************************************************************************/
+// System Includes
+
 #include <format>
-#include <optional>
 #include <ranges>
-#include <string>
-#include <unordered_map>
-#include <vector>
+
+// Local Includes
 
 #include "SymbolTableVisitor.hh"
-#include "exceptions/Exceptions.hh"
+#include "exceptions/Exceptions.hh" // IWYU pragma: keep
+#include "utils/Util.hh"
 
-/**************************************************************************/
+/*****************************************************************************/
+// Class Definition
 
 SymbolTableVisitor::SymbolTableVisitor ()
     : scopeStack_ (std::vector<std::unordered_map<std::string, Symbol>> (1))
 {
   // Ensure input and output are inserted at global level
-  insertSymbol ("input", &inputDecl_);
-  insertSymbol ("output", &outputDecl_);
+  // See Util.hh for instantiation
+  insertSymbol ("input", &inputDecl);
+  insertSymbol ("output", &outputDecl);
 }
 
 /*********************************************************************
@@ -75,9 +79,7 @@ SymbolTableVisitor::operator() (const ParamDeclNode& node)
  *
  * Scope depth will increase on Function Declaration (Already implemented in
  * previous section), If statements, and While statements
- *
  *********************************************************************/
-
 void
 SymbolTableVisitor::operator() (const IfStmtNode& node)
 {
@@ -104,9 +106,7 @@ SymbolTableVisitor::operator() (const WhileStmtNode& node)
  *
  * Symbols are looked-up on Variable Expression nodes and Call Expression nodes.
  * Throw exception on unfound variable
- *
  *********************************************************************/
-
 void
 SymbolTableVisitor::operator() (const VarExprNode& node)
 {
@@ -118,6 +118,10 @@ SymbolTableVisitor::operator() (const VarExprNode& node)
 
     else if (std::holds_alternative<const ParamDeclNode*> (*var))
       node.declNode = std::get<const ParamDeclNode*> (*var);
+    else
+      throw SemanticErrorException (
+        std::format ("'{}' is not a variable", node.identifier),
+        currentLocation ());
   }
   else
   {
@@ -136,7 +140,14 @@ SymbolTableVisitor::operator() (const CallExprNode& node)
   auto var = lookupSymbol (node.identifier);
   if (var)
   {
-    node.declNode = std::get<const FunDeclNode*> (*var);
+    if (std::holds_alternative<const FunDeclNode*> (*var))
+    {
+      node.declNode = std::get<const FunDeclNode*> (*var);
+    }
+    else
+      throw SemanticErrorException (
+        std::format ("\'{}\' is not a function", node.identifier),
+        currentLocation ());
   }
   else
   {
@@ -150,34 +161,36 @@ SymbolTableVisitor::operator() (const CallExprNode& node)
 }
 
 /*********************************************************************/
-//
+// Helper Functions
 
-// Increase scope depth, add hash_map to back of scope stack
 void
 SymbolTableVisitor::enterScope ()
 {
   scopeStack_.emplace_back ();
 }
 
-// Decrease scope depth, pop hash_map from back of scope stack
 void
 SymbolTableVisitor::exitScope ()
 {
   scopeStack_.pop_back ();
 }
 
-// Insert <identifier, symbol> to lowest depth hash_map in scope stack
-// Return false if symbol already exists in scope
+/*********************************************************************
+ * Insert <identifier, symbol> to lowest depth hash_map in scope stack
+ * Return false if symbol already exists in scope
+ *********************************************************************/
 bool
 SymbolTableVisitor::insertSymbol (const std::string& name, Symbol sym)
 {
   return scopeStack_.back ().insert ({ name, sym }).second;
 }
 
-// Lookup symbol by identifier
-// Search each scope sequentially beginning with lowerst active scope
-// Break early when found
-// Return symbol if found, or None value if not
+/*********************************************************************
+ * Lookup symbol by identifier
+ * Search each scope sequentially beginning with lowerst active scope
+ * Break early when found
+ * Return symbol if found, or None value if not
+ *********************************************************************/
 const std::optional<Symbol>
 SymbolTableVisitor::lookupSymbol (const std::string& name) const
 {
@@ -192,9 +205,4 @@ SymbolTableVisitor::lookupSymbol (const std::string& name) const
     }
   }
   return {};
-}
-
-// Built-in I/O function decls for input() and output().
-FunDeclNode inputDecl_ { .returnType = TypeSpecifier::Void };
-FunDeclNode outputDecl_ { .returnType = TypeSpecifier::Void };
-;
+};

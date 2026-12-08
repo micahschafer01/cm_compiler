@@ -4,21 +4,31 @@
  Author:       Micah Schafer
  Date:         September 24, 2026
 
- *Function descriptors in header file
  *****************************************************************************/
+
+/*****************************************************************************/
+// System Includes
 
 #include <array>
 #include <cctype>
 #include <string>
 #include <utility>
 
+// Local Includes
+
 #include "lexing/Scanner.hh"
+
+/*****************************************************************************/
+// Class definition
 
 Scanner::Scanner (std::string source)
     : source_ (std::move (source))
 {
 }
 
+/****************************************************************************
+ * Returns next token
+ ***************************************************************************/
 Token
 Scanner::scanNext ()
 {
@@ -150,6 +160,9 @@ Scanner::scanNext ()
                  .location = start };
 }
 
+/****************************************************************************
+ * Return char at `cursor_` as an `int`, or EOF if at end.
+ ***************************************************************************/
 int
 Scanner::peek () const
 {
@@ -163,6 +176,10 @@ Scanner::peek () const
   }
 }
 
+/****************************************************************************
+ * Like `peek`, but advance `cursor_`.
+ * Update the source location as necessary.
+ ***************************************************************************/
 int
 Scanner::advance ()
 {
@@ -180,6 +197,9 @@ Scanner::advance ()
   return c;
 }
 
+/****************************************************************************
+ * Look ahead one character without advancing cursor_
+ ***************************************************************************/
 int
 Scanner::lookAhead ()
 {
@@ -193,18 +213,29 @@ Scanner::lookAhead ()
   }
 }
 
+/****************************************************************************
+ * Simple helper that returns true if the character is a uppercase or lowercase
+ * letter
+ ***************************************************************************/
 bool
 Scanner::isLetter (int c)
 {
   return (c > 64 && c < 91) || (c > 96 && c < 123);
 }
 
+/****************************************************************************
+ * Simple helper that returns true if the character is a digit 0-9
+ ***************************************************************************/
 bool
 Scanner::isNumber (int c)
 {
   return (c > 47 && c < 58);
 }
 
+/****************************************************************************
+ * Advances cursor to next non-whitespace char
+ * Updates line and column as necessary
+ ***************************************************************************/
 void
 Scanner::skipWhitespaceAndComments ()
 {
@@ -228,6 +259,10 @@ Scanner::skipWhitespaceAndComments ()
   }
 }
 
+/****************************************************************************
+ * Skips comment block until comment terminator is found
+ * Updates line and column as necessary
+ ***************************************************************************/
 void
 Scanner::skipCommentBlock ()
 {
@@ -244,6 +279,11 @@ Scanner::skipCommentBlock ()
   }
 }
 
+/****************************************************************************
+ * Returns the token containing the current char as well as any sequential
+ * letters
+ * Updates the line and column as necessary
+ ***************************************************************************/
 Token
 Scanner::scanIdentifier ()
 {
@@ -266,6 +306,11 @@ Scanner::scanIdentifier ()
   return Token { .type = TokenType::Id, .lexeme = s, .location = start };
 }
 
+/****************************************************************************
+ * Returns the token containing the current char as well as any sequential
+ * digits
+ * Updates the line and column as necessary
+ ***************************************************************************/
 Token
 Scanner::scanNumber ()
 {
@@ -278,6 +323,9 @@ Scanner::scanNumber ()
   return Token { .type = TokenType::Num, .lexeme = s, .location = start };
 }
 
+/****************************************************************************
+ * Decrements the cursor
+ ***************************************************************************/
 void
 Scanner::putBack ()
 {

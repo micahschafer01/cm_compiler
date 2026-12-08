@@ -7,16 +7,17 @@
  *****************************************************************************/
 
 /*****************************************************************************/
-// Includes
-#include <format>
-#include <ostream>
+// System Includes
+
 #include <print>
 #include <ranges>
+
+// Local Includes
 
 #include "PrintVisitor.hh"
 
 /*****************************************************************************/
-// Print Visitor Class Implementation
+// Class Implementation
 
 PrintVisitor::PrintVisitor (std::ostream& out)
     : out_ (out)
@@ -24,7 +25,7 @@ PrintVisitor::PrintVisitor (std::ostream& out)
 }
 
 /*****************************************************************************/
-// PrintVisitor Overload Implementations
+// OPERATOR OVERLOADS
 
 void
 PrintVisitor::operator() (const ProgramNode& node)
@@ -208,9 +209,11 @@ PrintVisitor::operator() (const NumExprNode& node)
   printLine ("NumExprNode: {}", node.value);
 }
 
-// println wrapper help function that indents according to depth_ and prints
-// formatted string to out_ stream
-// Takes arguments in same way as std::println()
+/*********************************************************************
+ * println wrapper help function that indents according to depth_ and prints
+ * formatted string to out_ stream
+ * Takes arguments in same way as std::println()
+ *********************************************************************/
 template<typename... Args>
 void
 PrintVisitor::printLine (std::format_string<Args...> fmt, Args&&... args)

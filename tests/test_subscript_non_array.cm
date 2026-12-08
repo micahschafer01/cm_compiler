@@ -10,7 +10,7 @@ main (void)
   int size[5];
   int i;
   int num;
-  
+
   size = 20;
 
 }

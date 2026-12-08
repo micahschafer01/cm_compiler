@@ -1,0 +1,42 @@
+/*
+  Tests: recursion, if/else with returns in both branches,
+         multiple params, calls nested in expressions.
+  Expected output:
+    Output: 120
+    Output: 55
+    Output: 6
+*/
+
+int
+fact (int n)
+{
+  if (n <= 1)
+    return 1;
+  return n * fact (n - 1);
+}
+
+int
+fib (int n)
+{
+  if (n < 2)
+    return n;
+  return fib (n - 1) + fib (n - 2);
+}
+
+int
+gcd (int u, int v)
+{
+  if (v == 0)
+    return u;
+  else
+    return gcd (v, u - u / v * v);
+}
+
+int
+main (void)
+{
+  output (fact (5));
+  output (fib (10));
+  output (gcd (48, 18));
+  return 0;
+}

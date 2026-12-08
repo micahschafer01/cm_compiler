@@ -7,15 +7,7 @@
  *****************************************************************************/
 
 /*****************************************************************************/
-// Includes
-#include "CMFlags.hh"
-#include "ast/CodeGenVisitor.hh"
-#include "ast/PrintVisitor.hh"
-#include "ast/SemanticAnalysisVisitor.hh"
-#include "ast/SymbolTableVisitor.hh"
-#include "exceptions/Exceptions.hh"
-#include "lexing/Scanner.hh"
-#include "parsing/Parser.hh"
+// System Includes
 
 #include <cctype>
 #include <cstring>
@@ -25,6 +17,17 @@
 #include <ranges>
 #include <span>
 #include <string>
+
+// Local Includes
+
+#include "CMFlags.hh"
+#include "ast/CodeGenVisitor.hh"
+#include "ast/PrintVisitor.hh"
+#include "ast/SemanticAnalysisVisitor.hh"
+#include "ast/SymbolTableVisitor.hh"
+#include "exceptions/Exceptions.hh" // IWYU pragma: keep
+#include "lexing/Scanner.hh"
+#include "parsing/Parser.hh"
 
 /*****************************************************************************/
 // Forward Declarations

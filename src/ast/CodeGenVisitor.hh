@@ -1,4 +1,15 @@
+/******************************************************************************
+ File Name:    CodeGenVisitor.hh
+ Description:  Code Generation Visitor class definition for CMinus language
+ Author:       Micah Schafer
+ Date:         December 2, 2026
+
+ *****************************************************************************/
+
 #pragma once
+
+/*****************************************************************************/
+// System Includes
 
 #include <iostream>
 #include <memory>
@@ -9,6 +20,8 @@
 #include <llvm/IR/Module.h>
 #include <llvm/IR/Value.h>
 
+// Local Includes
+
 #include "Ast.hh"
 #include "Visitor.hh"
 
@@ -17,11 +30,8 @@ class CodeGenVisitor : public Visitor
 public:
   explicit CodeGenVisitor (std::string_view moduleName = "CMinusModule");
 
-  // Primary code generation entry point.
   void
   codeGen (const AstNodePtr& root);
-
-  // Operator Overloads
 
   void
   operator() (const ProgramNode& node) override;
@@ -59,7 +69,6 @@ public:
   void
   operator() (const NumExprNode& node) override;
 
-  // Outputs the generated LLVM IR.
   void
   printIR (std::ostream& out = std::cout) const;
 
@@ -76,11 +85,8 @@ private:
   llvm::Type*
   getLlvmType (const FunDeclNode& node);
 
-  // Node-specific codegen helpers.
   llvm::Value*
   codeGenNode (const ProgramNode& n);
-
-  // ...
 
   llvm::Value*
   codeGenLValue (const VarExprNode& node);

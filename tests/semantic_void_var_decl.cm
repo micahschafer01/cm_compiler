@@ -1,0 +1,6 @@
+/* Expected error: variable 'x' declared void */
+int main (void)
+{
+  void x;
+  return 0;
+}

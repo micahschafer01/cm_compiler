@@ -8,7 +8,11 @@
  that declare or use variables, parameters, or functions
  Implements Visitor class
  *****************************************************************************/
+
 #pragma once
+
+/*****************************************************************************/
+// System Includes
 
 #include <optional>
 #include <string>
@@ -16,12 +20,20 @@
 #include <variant>
 #include <vector>
 
+// Local Includes
+
 #include "Ast.hh"
 #include "Visitor.hh"
+
+/*****************************************************************************/
+// Forward Declarations
 
 // Symbols stored in the table (Variables, Parameters, Functions).
 using Symbol =
   std::variant<const VarDeclNode*, const ParamDeclNode*, const FunDeclNode*>;
+
+/*****************************************************************************/
+// Class Definition
 
 class SymbolTableVisitor : public Visitor
 {

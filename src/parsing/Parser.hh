@@ -107,9 +107,6 @@ private:
   std::vector<AstNodePtr>
   parseArgs ();
 
-  /*****************************************************************************/
-  // Class Fields
-
 private:
   Scanner scanner_;
   Token current_;

@@ -1,0 +1,75 @@
+/*
+  Tests: global array, array parameters, passing an array parameter
+         on to another function, void functions without return,
+         nested while/if, indexed loads and stores.
+  Expected output (one per line):
+    0 3 7 7 19 25 42 88
+*/
+
+int data[8];
+
+int
+minloc (int a[], int low, int high)
+{
+  int i;
+  int x;
+  int k;
+  k = low;
+  x = a[low];
+  i = low + 1;
+  while (i < high)
+  {
+    if (a[i] < x)
+    {
+      x = a[i];
+      k = i;
+    }
+    i = i + 1;
+  }
+  return k;
+}
+
+void
+sort (int a[], int low, int high)
+{
+  int i;
+  int k;
+  int t;
+  i = low;
+  while (i < high - 1)
+  {
+    k = minloc (a, i, high);
+    t = a[k];
+    a[k] = a[i];
+    a[i] = t;
+    i = i + 1;
+  }
+}
+
+void
+printAll (int a[], int n)
+{
+  int i;
+  i = 0;
+  while (i < n)
+  {
+    output (a[i]);
+    i = i + 1;
+  }
+}
+
+int
+main (void)
+{
+  data[0] = 42;
+  data[1] = 7;
+  data[2] = 19;
+  data[3] = 3;
+  data[4] = 88;
+  data[5] = 0;
+  data[6] = 25;
+  data[7] = 7;
+  sort (data, 0, 8);
+  printAll (data, 8);
+  return 0;
+}

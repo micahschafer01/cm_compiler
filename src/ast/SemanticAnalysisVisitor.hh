@@ -6,25 +6,26 @@
 
  *****************************************************************************/
 
-/*****************************************************************************/
-// Includes
 #pragma once
 
-#include <format>
+/*****************************************************************************/
+// System Includes
+
 #include <ostream>
 
+// Local Includes
+
 #include "Visitor.hh"
-#include "exceptions/CompilerException.hh"
+#include "ast/Ast.hh"
+#include "exceptions/Exceptions.hh" // IWYU pragma: keep
 
 /*****************************************************************************/
-// SemanticAnalysisVisitor Class Definition
+// Class Definition
 
 class SemanticAnalysisVisitor : public Visitor
 {
 public:
   explicit SemanticAnalysisVisitor (std::ostream& out);
-
-  /*****************************************************************************/
 
   const std::vector<std::exception_ptr>&
   getErrors ();
@@ -32,38 +33,23 @@ public:
   const bool
   checkForInt (NodeVariant& node);
 
-  // Operator Overloads
-  // Defines visit(node) functionality for AST Nodes
+  void
+  operator() (const ProgramNode& node) override;
 
-  // void
-  // operator() (const ProgramNode& node) override;
+  void
+  operator() (const VarDeclNode& node) override;
 
-  // void
-  // operator() (const VarDeclNode& node) override;
+  void
+  operator() (const FunDeclNode& node) override;
 
-  // void
-  // operator() (const FunDeclNode& node) override;
+  void
+  operator() (const ParamDeclNode& node) override;
 
-  // void
-  // operator() (const ParamDeclNode& node) override;
+  void
+  operator() (const ReturnStmtNode& node) override;
 
-  // void
-  // operator() (const CompoundStmtNode& node) override;
-
-  // void
-  // operator() (const ExprStmtNode& node) override;
-
-  // void
-  // operator() (const IfStmtNode& node) override;
-
-  // void
-  // operator() (const WhileStmtNode& node) override;
-
-  // void
-  // operator() (const ReturnStmtNode& node) override;
-
-  // void
-  // operator() (const AssignExprNode& node) override;
+  void
+  operator() (const AssignExprNode& node) override;
 
   void
   operator() (const BinaryExprNode& node) override;
@@ -71,13 +57,14 @@ public:
   void
   operator() (const VarExprNode& node) override;
 
-  // void
-  // operator() (const CallExprNode& node) override;
-
-  // void
-  // operator() (const NumExprNode& node) override;
+  void
+  operator() (const CallExprNode& node) override;
 
 private:
   std::vector<std::exception_ptr> errors_ {};
   std::ostream& out_;
+
+  // Members for function return checks
+  TypeSpecifier currentRetType_ {};
+  bool foundReturnVal_ {};
 };

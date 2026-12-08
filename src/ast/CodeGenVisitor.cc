@@ -1,26 +1,28 @@
 /******************************************************************************
- File Name:    SemanticAnalysis.hh
- Description:  Semantic Analysis Visitor class definition for CMinus language
+ File Name:    CodeGenVisitor.cc
+ Description:  Code Generation Visitor class definition for CMinus language
  Author:       Micah Schafer
- Date:         November 16, 2026
+ Date:         December 2, 2026
 
  *****************************************************************************/
 
 /*****************************************************************************/
-// Includes
+// System Includes
+
+#include <ranges>
 
 #include <llvm/IR/Instructions.h>
 #include <llvm/IR/Type.h>
 #include <llvm/Support/raw_os_ostream.h>
-#include <ranges>
-
-#include "CodeGenVisitor.hh"
-#include "ast/Ast.hh"
-#include "utils/Util.hh"
 #include <llvm/TargetParser/Host.h>
 
+// Local Includes
+
+#include "CodeGenVisitor.hh"
+#include "utils/Util.hh"
+
 /*****************************************************************************/
-// SemanticAnalysisVisitor Class Definition
+// CodeGenerationVisitor Class Definition
 
 CodeGenVisitor::CodeGenVisitor (std::string_view moduleName)
     : context_ (std::make_unique<llvm::LLVMContext> ()),
@@ -32,14 +34,18 @@ CodeGenVisitor::CodeGenVisitor (std::string_view moduleName)
     llvm::Triple (llvm::sys::getDefaultTargetTriple ()));
 }
 
-// Primary code generation entry point.
+/*********************************************************************
+ * Primary code generation entry point.
+ *********************************************************************/
 void
 CodeGenVisitor::codeGen (const AstNodePtr& root)
 {
   visit (root);
 }
 
-// Outputs the generated LLVM IR.
+/*********************************************************************
+ * Outputs the generated LLVM IR.
+ *********************************************************************/
 void
 CodeGenVisitor::printIR (std::ostream& out) const
 {
@@ -47,15 +53,16 @@ CodeGenVisitor::printIR (std::ostream& out) const
   module_->print (os, nullptr);
 }
 
-/*********************************************************************
- * OPERATOR OVERLOADS
- *********************************************************************/
+/*****************************************************************************/
+// OPERATOR OVERLOADS
 
+/*********************************************************************
+ *
+ *********************************************************************/
 void
 CodeGenVisitor::operator() (const ProgramNode& node)
 {
-  //   Build their function types: input is i32 () and output is void (i32).
-
+  // Create functions for input/output using def in Utils.hh
   llvm::FunctionType* inputFunType =
     llvm::FunctionType::get (llvm::Type::getInt32Ty (*context_), false);
 
@@ -74,6 +81,9 @@ CodeGenVisitor::operator() (const ProgramNode& node)
     visit (decl);
 }
 
+/*********************************************************************
+ *
+ *********************************************************************/
 void
 CodeGenVisitor::operator() (const VarDeclNode& node)
 {
@@ -105,6 +115,9 @@ CodeGenVisitor::operator() (const VarDeclNode& node)
   }
 }
 
+/*********************************************************************
+ *
+ *********************************************************************/
 void
 CodeGenVisitor::operator() (const FunDeclNode& node)
 {
@@ -155,6 +168,9 @@ CodeGenVisitor::operator() (const FunDeclNode& node)
   currentFunction_ = nullptr;
 }
 
+/*********************************************************************
+ *
+ *********************************************************************/
 void
 CodeGenVisitor::operator() (const ParamDeclNode& node)
 {
@@ -171,6 +187,9 @@ CodeGenVisitor::operator() (const ParamDeclNode& node)
   }
 }
 
+/*********************************************************************
+ *
+ *********************************************************************/
 void
 CodeGenVisitor::operator() (const IfStmtNode& node)
 {
@@ -214,6 +233,9 @@ CodeGenVisitor::operator() (const IfStmtNode& node)
   builder_->SetInsertPoint (postIfBlock);
 }
 
+/*********************************************************************
+ *
+ *********************************************************************/
 void
 CodeGenVisitor::operator() (const WhileStmtNode& node)
 {
@@ -249,6 +271,9 @@ CodeGenVisitor::operator() (const WhileStmtNode& node)
   builder_->SetInsertPoint (postWhileBlock);
 }
 
+/*********************************************************************
+ *
+ *********************************************************************/
 void
 CodeGenVisitor::operator() (const ReturnStmtNode& node)
 {
@@ -275,6 +300,9 @@ CodeGenVisitor::operator() (const AssignExprNode& node)
   curRes_ = rVal;
 }
 
+/*********************************************************************
+ *
+ *********************************************************************/
 void
 CodeGenVisitor::operator() (const BinaryExprNode& node)
 {
@@ -325,10 +353,12 @@ CodeGenVisitor::operator() (const BinaryExprNode& node)
   }
 }
 
+/*********************************************************************
+ *
+ *********************************************************************/
 void
 CodeGenVisitor::operator() (const VarExprNode& node)
 {
-
   llvm::Value* val = codeGenLValue (node);
 
   // If array with no index, return baseptr of array as val
@@ -340,6 +370,9 @@ CodeGenVisitor::operator() (const VarExprNode& node)
       llvm::Type::getInt32Ty (*context_), val, node.identifier);
 }
 
+/*********************************************************************
+ *
+ *********************************************************************/
 void
 CodeGenVisitor::operator() (const CallExprNode& node)
 {
@@ -359,18 +392,22 @@ CodeGenVisitor::operator() (const CallExprNode& node)
   curRes_ = builder_->CreateCall (funct, argsVec);
 }
 
+/*********************************************************************
+ *
+ *********************************************************************/
 void
 CodeGenVisitor::operator() (const NumExprNode& node)
 {
   curRes_ = builder_->getInt32 (node.value);
 }
 
-/*********************************************************************
- * HELPERS
- *********************************************************************/
+/*****************************************************************************/
+// Helpers
 
-// Three helpers for getting the llvm type of different nodes
-// Overloaded for VarDecl, ParamDecl, and FunDecl
+/*********************************************************************
+ * Three helpers for getting the llvm type of different kinds of nodes
+ * Overloaded for VarDecl, ParamDecl, and FunDecl
+ *********************************************************************/
 llvm::Type*
 CodeGenVisitor::getLlvmType (const VarDeclNode& node)
 {
@@ -396,10 +433,12 @@ CodeGenVisitor::getLlvmType (const FunDeclNode& node)
   return llvm::Type::getVoidTy (*context_);
 }
 
+/*********************************************************************
+ * Get value from llvmValue fields shared by both ParamDecl and
+ *********************************************************************/
 llvm::Value*
 CodeGenVisitor::codeGenLValue (const VarExprNode& node)
 {
-  // Get value from llvmValue fields shared by both ParamDecl and
   // VarDecl
   llvm::Value* val =
     std::visit ([] (const auto& n) { return n->llvmValue; }, node.declNode);
@@ -414,6 +453,11 @@ CodeGenVisitor::codeGenLValue (const VarExprNode& node)
   return val;
 }
 
+/*********************************************************************
+ * Visitor wrapper retains the typical visitor void return types for previously
+ * made visitors.
+ * Uses member field curRes_ as return
+ *********************************************************************/
 llvm::Value*
 CodeGenVisitor::visitWrap (const AstNodePtr& node)
 {

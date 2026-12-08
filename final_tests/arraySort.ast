@@ -1,0 +1,269 @@
+ProgramNode:
+  VarDeclNode: int data[8]
+  FunDeclNode: int minloc
+    Params:
+      ParamDeclNode: int a[]
+      ParamDeclNode: int low
+      ParamDeclNode: int high
+    Body:
+      CompoundStmtNode:
+        Local Decls:
+          VarDeclNode: int i
+          VarDeclNode: int x
+          VarDeclNode: int k
+        Statements:
+          ExprStmtNode:
+            AssignExprNode:
+              LHS:
+                VarExprNode: k (int)
+              RHS:
+                VarExprNode: low (int)
+          ExprStmtNode:
+            AssignExprNode:
+              LHS:
+                VarExprNode: x (int)
+              RHS:
+                VarExprNode: a (int)
+                  Index:
+                    VarExprNode: low (int)
+          ExprStmtNode:
+            AssignExprNode:
+              LHS:
+                VarExprNode: i (int)
+              RHS:
+                BinaryExprNode (+):
+                  VarExprNode: low (int)
+                  NumExprNode: 1
+          WhileStmtNode:
+            Condition:
+              BinaryExprNode (<):
+                VarExprNode: i (int)
+                VarExprNode: high (int)
+            Body:
+              CompoundStmtNode:
+                Statements:
+                  IfStmtNode:
+                    Condition:
+                      BinaryExprNode (<):
+                        VarExprNode: a (int)
+                          Index:
+                            VarExprNode: i (int)
+                        VarExprNode: x (int)
+                    Then:
+                      CompoundStmtNode:
+                        Statements:
+                          ExprStmtNode:
+                            AssignExprNode:
+                              LHS:
+                                VarExprNode: x (int)
+                              RHS:
+                                VarExprNode: a (int)
+                                  Index:
+                                    VarExprNode: i (int)
+                          ExprStmtNode:
+                            AssignExprNode:
+                              LHS:
+                                VarExprNode: k (int)
+                              RHS:
+                                VarExprNode: i (int)
+                  ExprStmtNode:
+                    AssignExprNode:
+                      LHS:
+                        VarExprNode: i (int)
+                      RHS:
+                        BinaryExprNode (+):
+                          VarExprNode: i (int)
+                          NumExprNode: 1
+          ReturnStmtNode:
+            VarExprNode: k (int)
+  FunDeclNode: void sort
+    Params:
+      ParamDeclNode: int a[]
+      ParamDeclNode: int low
+      ParamDeclNode: int high
+    Body:
+      CompoundStmtNode:
+        Local Decls:
+          VarDeclNode: int i
+          VarDeclNode: int k
+          VarDeclNode: int t
+        Statements:
+          ExprStmtNode:
+            AssignExprNode:
+              LHS:
+                VarExprNode: i (int)
+              RHS:
+                VarExprNode: low (int)
+          WhileStmtNode:
+            Condition:
+              BinaryExprNode (<):
+                VarExprNode: i (int)
+                BinaryExprNode (-):
+                  VarExprNode: high (int)
+                  NumExprNode: 1
+            Body:
+              CompoundStmtNode:
+                Statements:
+                  ExprStmtNode:
+                    AssignExprNode:
+                      LHS:
+                        VarExprNode: k (int)
+                      RHS:
+                        CallExprNode: minloc (int)
+                          Args:
+                            VarExprNode: a (int)
+                            VarExprNode: i (int)
+                            VarExprNode: high (int)
+                  ExprStmtNode:
+                    AssignExprNode:
+                      LHS:
+                        VarExprNode: t (int)
+                      RHS:
+                        VarExprNode: a (int)
+                          Index:
+                            VarExprNode: k (int)
+                  ExprStmtNode:
+                    AssignExprNode:
+                      LHS:
+                        VarExprNode: a (int)
+                          Index:
+                            VarExprNode: k (int)
+                      RHS:
+                        VarExprNode: a (int)
+                          Index:
+                            VarExprNode: i (int)
+                  ExprStmtNode:
+                    AssignExprNode:
+                      LHS:
+                        VarExprNode: a (int)
+                          Index:
+                            VarExprNode: i (int)
+                      RHS:
+                        VarExprNode: t (int)
+                  ExprStmtNode:
+                    AssignExprNode:
+                      LHS:
+                        VarExprNode: i (int)
+                      RHS:
+                        BinaryExprNode (+):
+                          VarExprNode: i (int)
+                          NumExprNode: 1
+  FunDeclNode: void printAll
+    Params:
+      ParamDeclNode: int a[]
+      ParamDeclNode: int n
+    Body:
+      CompoundStmtNode:
+        Local Decls:
+          VarDeclNode: int i
+        Statements:
+          ExprStmtNode:
+            AssignExprNode:
+              LHS:
+                VarExprNode: i (int)
+              RHS:
+                NumExprNode: 0
+          WhileStmtNode:
+            Condition:
+              BinaryExprNode (<):
+                VarExprNode: i (int)
+                VarExprNode: n (int)
+            Body:
+              CompoundStmtNode:
+                Statements:
+                  ExprStmtNode:
+                    CallExprNode: output (void)
+                      Args:
+                        VarExprNode: a (int)
+                          Index:
+                            VarExprNode: i (int)
+                  ExprStmtNode:
+                    AssignExprNode:
+                      LHS:
+                        VarExprNode: i (int)
+                      RHS:
+                        BinaryExprNode (+):
+                          VarExprNode: i (int)
+                          NumExprNode: 1
+  FunDeclNode: int main
+    Params:
+    Body:
+      CompoundStmtNode:
+        Statements:
+          ExprStmtNode:
+            AssignExprNode:
+              LHS:
+                VarExprNode: data (int)
+                  Index:
+                    NumExprNode: 0
+              RHS:
+                NumExprNode: 42
+          ExprStmtNode:
+            AssignExprNode:
+              LHS:
+                VarExprNode: data (int)
+                  Index:
+                    NumExprNode: 1
+              RHS:
+                NumExprNode: 7
+          ExprStmtNode:
+            AssignExprNode:
+              LHS:
+                VarExprNode: data (int)
+                  Index:
+                    NumExprNode: 2
+              RHS:
+                NumExprNode: 19
+          ExprStmtNode:
+            AssignExprNode:
+              LHS:
+                VarExprNode: data (int)
+                  Index:
+                    NumExprNode: 3
+              RHS:
+                NumExprNode: 3
+          ExprStmtNode:
+            AssignExprNode:
+              LHS:
+                VarExprNode: data (int)
+                  Index:
+                    NumExprNode: 4
+              RHS:
+                NumExprNode: 88
+          ExprStmtNode:
+            AssignExprNode:
+              LHS:
+                VarExprNode: data (int)
+                  Index:
+                    NumExprNode: 5
+              RHS:
+                NumExprNode: 0
+          ExprStmtNode:
+            AssignExprNode:
+              LHS:
+                VarExprNode: data (int)
+                  Index:
+                    NumExprNode: 6
+              RHS:
+                NumExprNode: 25
+          ExprStmtNode:
+            AssignExprNode:
+              LHS:
+                VarExprNode: data (int)
+                  Index:
+                    NumExprNode: 7
+              RHS:
+                NumExprNode: 7
+          ExprStmtNode:
+            CallExprNode: sort (void)
+              Args:
+                VarExprNode: data (int)
+                NumExprNode: 0
+                NumExprNode: 8
+          ExprStmtNode:
+            CallExprNode: printAll (void)
+              Args:
+                VarExprNode: data (int)
+                NumExprNode: 8
+          ReturnStmtNode:
+            NumExprNode: 0

@@ -9,26 +9,25 @@
  Implements Visitor class
  *****************************************************************************/
 
-/*****************************************************************************/
-// Includes
 #pragma once
+
+/*****************************************************************************/
+// System Includes
 
 #include <format>
 #include <ostream>
 
+// Local Includes
+
 #include "Visitor.hh"
 
 /*****************************************************************************/
-// PrintVisitor Class Definition
+// Class Definition
 
 class PrintVisitor : public Visitor
 {
 public:
   explicit PrintVisitor (std::ostream& out);
-
-  /*****************************************************************************/
-  // Operator Overloads
-  // Defines visit(node) functionality for AST Nodes
 
   void
   operator() (const ProgramNode& node) override;
@@ -73,8 +72,6 @@ public:
   operator() (const NumExprNode& node) override;
 
 private:
-  // println wrapper help function that indents according to depth_ and prints
-  // formatted string to out_ stream
   template<typename... Args>
   void
   printLine (std::format_string<Args...> fmt, Args&&... args);

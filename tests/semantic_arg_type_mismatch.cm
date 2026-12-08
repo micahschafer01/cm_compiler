@@ -1,0 +1,13 @@
+/* Expected errors: array passed for int param; int passed for array param */
+int f (int x) { return x; }
+int g (int a[]) { return a[0]; }
+
+int main (void)
+{
+  int arr[3];
+  int y;
+  y = 1;
+  f (arr);
+  g (y);
+  return 0;
+}
